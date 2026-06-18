@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="O primeiro Laboratório de Inteligência Artificial Generativa de Santa Catarina. Pesquisamos, desenvolvemos e implementamos soluções de IA personalizadas para transformar operações e gerar resultados reais para empresas." />
+    <meta property="og:title" content="Laboratório PD&I de IA Generativa" />
+    <meta property="og:description" content="O primeiro Laboratório de Inteligência Artificial Generativa de Santa Catarina." />
+    <title>Laboratório PD&I de IA Generativa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        --bg-primary: #050508;
+        --bg-secondary: #0a0a12;
+        --bg-footer: #050508;
+        --accent-blue: #59e2ea;
+        --accent-purple: #1f9bb8;
+        --accent-indigo: #0e5e78;
+        --text-primary: #ffffff;
+        --text-secondary: rgba(255, 255, 255, 0.6);
+        --text-muted: rgba(255, 255, 255, 0.35);
+        --card-bg: rgba(255, 255, 255, 0.03);
+        --card-border: rgba(255, 255, 255, 0.06);
+      }
+
+      * { box-sizing: border-box; }
+
+      html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+      body {
+        margin: 0;
+        font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 1.6;
+        letter-spacing: -0.005em;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      h1, h2, h3, h4, h5, h6, blockquote {
+        margin: 0;
+        word-break: keep-all;
+        font-family: 'Space Grotesk', 'Hanken Grotesk', -apple-system, sans-serif;
+        letter-spacing: -0.022em;
+        font-feature-settings: 'ss01' 1;
+      }
+      .font-display { font-family: 'Space Grotesk', sans-serif; }
+      p { margin: 0; }
+      a { text-decoration: none; }
+      button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid var(--accent-blue);
+        outline-offset: 2px;
+      }
+
+      /* ── shared component styles ───────────────────────────── */
+      .gradient-cta {
+        background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-indigo));
+        background-size: 200% 200%;
+        transition: all 0.3s ease;
+      }
+      .gradient-cta:hover { animation: gradientShift 3s ease-in-out infinite; }
+      @keyframes gradientShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+
+      .label-text {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 500;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .card-surface {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+      }
+
+      [data-lucide] { display: inline-block; vertical-align: middle; stroke-width: 2; }
+
+      @supports (height: 100dvh) { .h-screen-d { height: 100dvh; } }
+
+      /* entrance helper — base = hidden, .is-in = visible */
+      .reveal { opacity: 0; transform: translateY(28px); }
+      .reveal.is-in { opacity: 1; transform: none; transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+      /* fallback for environments that freeze CSS transitions (sandboxed previews) */
+      body.reveal-instant .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal { opacity: 1 !important; transform: none !important; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-track { background: #050508; }
+      ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 8px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(89,226,234,0.45); }
+
+      /* ── interactions ─────────────────────────────────────── */
+      .nav-link:hover { color: #fff !important; }
+      .nav-link:hover .nav-underline { width: 100%; }
+
+      .cta-lift:hover { transform: scale(1.03); box-shadow: 0 4px 30px rgba(89,226,234,0.32); }
+      .cta-lift:active { transform: scale(0.98); }
+      .cta-outline:hover { background: rgba(255,255,255,0.05); border-color: rgba(89,226,234,0.45) !important; color: #fff !important; }
+      .cta-outline:active { transform: scale(0.98); }
+
+      .dif-card:hover { background: rgba(89,226,234,0.06) !important; border-color: rgba(89,226,234,0.22) !important; transform: scale(1.01); }
+      .step-card:hover { background: rgba(89,226,234,0.05) !important; border-color: rgba(89,226,234,0.2) !important; }
+      .footer-social:hover { color: var(--accent-blue) !important; transform: scale(1.12); }
+
+      .pulse-dot { animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+      .scroll-hint { animation: bounce 2s infinite; }
+      @keyframes bounce { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
+
+      .grad-drift { animation: gradDrift 18s ease-in-out infinite alternate; }
+      @keyframes gradDrift { 0% { transform: translate(-3%, -2%) scale(1.05); } 100% { transform: translate(3%, 2%) scale(1.12); } }
+
+      /* ── motion variants (driven by Tweaks) ───────────────── */
+      body.motion-sutil .reveal { transform: translateY(12px); }
+      body.motion-sutil .reveal.is-in { transition-duration: 0.45s; transition-delay: 0s !important; }
+      body.motion-minimo .reveal { opacity: 1 !important; transform: none !important; }
+      body.motion-minimo .pulse-dot, body.motion-minimo .scroll-hint, body.motion-minimo .grad-drift,
+      body.motion-minimo .gradient-cta:hover { animation: none !important; }
+
+      /* ── responsive helpers ───────────────────────────────── */
+      @media (max-width: 768px) {
+        .hide-md { display: none !important; }
+        .show-md { display: inline-flex !important; }
+        body { font-size: 15px; }
+      }
+      @media (max-width: 900px) {
+        .leidobem-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+      }
+      @media (max-width: 640px) {
+        .hide-sm { display: none !important; }
+        .footer-row { flex-direction: column; gap: 20px; text-align: center; }
+        .footer-brand { flex-direction: column; gap: 10px; }
+      }
+    </style>
+  </head>
+  <body>
+    <template id="__bundler_thumbnail">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" fill="#050508"/>
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#4a9eff" stroke-width="2"/>
+        <ellipse cx="50" cy="50" rx="30" ry="11" fill="none" stroke="#59e2ea" stroke-width="2"/>
+        <ellipse cx="50" cy="50" rx="30" ry="11" fill="none" stroke="#9d72ff" stroke-width="2" transform="rotate(60 50 50)"/>
+        <ellipse cx="50" cy="50" rx="30" ry="11" fill="none" stroke="#4a9eff" stroke-width="2" transform="rotate(120 50 50)"/>
+        <circle cx="50" cy="50" r="4.5" fill="#59e2ea"/>
+      </svg>
+    </template>
+    <div id="root"></div>
+
+    <!-- React + Babel (pinned) -->
+    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+    <!-- Libraries -->
+    <script src="https://unpkg.com/three@0.149.0/build/three.min.js"></script>
+    <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <!-- App -->
+    <script src="app/assets-data.js"></script>
+    <script type="text/babel" src="tweaks-panel.jsx"></script>
+    <script type="text/babel" src="app/fluid.jsx"></script>
+    <script type="text/babel" src="app/sections.jsx"></script>
+    <script type="text/babel" src="app/main.jsx"></script>
+  </body>
+</html>

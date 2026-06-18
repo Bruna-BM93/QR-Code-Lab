@@ -1,0 +1,74 @@
+{
+  "assets": [
+    {
+      "id": "lab-logo",
+      "type": "svg",
+      "description": "Icone minimalista de atomo/cerebro digital: circulo central com 3 elipses orbitais interligadas. Linhas finas (1.5px), sem preenchimento. Azul cibernetico (#4A9EFF) para orbitas, roxo (#9D72FF) para nucleo. Drop-shadow sutil.",
+      "delivery": "inline-code",
+      "note": "SVG inline no componente Header/Footer"
+    },
+    {
+      "id": "case-thumbnail-calcme",
+      "type": "image",
+      "description": "Abstrato tecnologico: malha de linhas azuis ciano (#4A9EFF) e roxas (#9D72FF) sobre fundo preto profundo (#050508), com pontos de luz brilhantes representando nos de processamento. Visualizacao de rede neural, linhas finas com glow sutil. Minimalista, corporativo, premium. 800x600.",
+      "delivery": "generate",
+      "output": "/mnt/agents/output/app/public/images/case-calcme.jpg"
+    },
+    {
+      "id": "case-thumbnail-selectdata",
+      "type": "image",
+      "description": "Abstrato de analise de dados: graficos de linha ascendentes em tons de azul e roxo sobre fundo escuro, com particulas de dados flutuando. Dashboard futurista, linhas luminosas, gradiente sutil azul-roxo. Corporativo, sofisticado. 800x600.",
+      "delivery": "generate",
+      "output": "/mnt/agents/output/app/public/images/case-selectdata.jpg"
+    },
+    {
+      "id": "case-thumbnail-movcargas",
+      "type": "image",
+      "description": "Abstrato logistico: rotas e conexoes representadas por linhas luminosas em tons de azul ciano sobre mapa escuro estilizado, com pontos de intersecao brilhantes. Visualizacao de supply chain, tecnologico, minimalista. 800x600.",
+      "delivery": "generate",
+      "output": "/mnt/agents/output/app/public/images/case-movcargas.jpg"
+    },
+    {
+      "id": "logo-centro-inovacao-blumenau",
+      "type": "svg",
+      "description": "Placeholder textual: CENTRO DE INOVACAO BLUMENAU em tipografia clean, branco sobre transparente, weight 600.",
+      "delivery": "inline-code",
+      "note": "SVG inline no componente EcossistemaSection"
+    },
+    {
+      "id": "logo-fundacao-fritz-muller",
+      "type": "svg",
+      "description": "Placeholder textual: FUNDACAO FRITZ MULLER em tipografia clean, branco sobre transparente, weight 600.",
+      "delivery": "inline-code",
+      "note": "SVG inline no componente EcossistemaSection"
+    },
+    {
+      "id": "logo-blusoft",
+      "type": "svg",
+      "description": "Placeholder textual: BLUSOFT em tipografia clean, branco sobre transparente, weight 700.",
+      "delivery": "inline-code",
+      "note": "SVG inline no componente EcossistemaSection"
+    },
+    {
+      "id": "logo-furb",
+      "type": "svg",
+      "description": "Placeholder textual: FURB em tipografia clean, branco sobre transparente, weight 700.",
+      "delivery": "inline-code",
+      "note": "SVG inline no componente EcossistemaSection"
+    },
+    {
+      "id": "logo-lizard-ti",
+      "type": "svg",
+      "description": "Placeholder textual: LIZARD TI em tipografia clean, branco sobre transparente, weight 600.",
+      "delivery": "inline-code",
+      "note": "SVG inline no componente EcossistemaSection"
+    },
+    {
+      "id": "logo-cib",
+      "type": "svg",
+      "description": "Placeholder textual: CIB em tipografia clean, branco sobre transparente, weight 700.",
+      "delivery": "inline-code",
+      "note": "SVG inline no componente EcossistemaSection"
+    }
+  ]
+}
